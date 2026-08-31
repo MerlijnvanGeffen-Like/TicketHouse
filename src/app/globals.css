@@ -266,7 +266,7 @@ h3 {
   display: block;
   width: 100%;
   height: auto;
-  max-height: clamp(4.5rem, 22vw, 7.5rem);
+  max-height: clamp(7rem, 38vw, 12rem);
   object-fit: contain;
   object-position: center center;
 }
