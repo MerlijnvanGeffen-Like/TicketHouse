@@ -465,10 +465,6 @@ export async function markOrderPaid(
     throw new Error("Order not found");
   }
 
-  if (order.status === "cancelled") {
-    throw new Error("Cannot mark a cancelled order as paid");
-  }
-
   const { data: existingTickets, error: existingError } = await supabase
     .from("tickets")
     .select("*")
@@ -491,7 +487,7 @@ export async function markOrderPaid(
       .from("orders")
       .update({ status: "paid" })
       .eq("id", orderId)
-      .eq("status", "pending");
+      .in("status", ["pending", "cancelled"]);
 
     if (updateError) {
       throw new Error(updateError.message);

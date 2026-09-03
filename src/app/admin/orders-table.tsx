@@ -86,6 +86,16 @@ function OrderActions({
           </button>
         </>
       ) : null}
+      {order.status === "cancelled" ? (
+        <button
+          type="button"
+          disabled={pending}
+          onClick={() => onMarkPaid(order.id)}
+          className="rounded-sm bg-bosch-red px-3 py-1.5 text-xs font-semibold text-bosch-white disabled:opacity-50"
+        >
+          Mark as paid
+        </button>
+      ) : null}
       {order.status === "paid" ? (
         <>
           <Link
